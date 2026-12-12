@@ -20,7 +20,6 @@ main :: proc() {
 }
 
 
-// TODO: add simple interface with buildings
-// TODO: let place buildings
+// TODO: let select and place buildings from menu
 // TODO: add mechanic of mining ores manually
 // TODO: add cost and build time to buildings

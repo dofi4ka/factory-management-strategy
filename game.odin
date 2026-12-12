@@ -19,6 +19,7 @@ init_game :: proc(game: ^Game) {
 	if !ok {
 		fmt.panicf("Failed to load map")
 	}
+	load_buildings()
 	init_player(game)
 	init_camera(game)
 }
@@ -43,4 +44,6 @@ render_game :: proc(game: Game) {
 	rl.ClearBackground(rl.BLACK)
 
 	_render_game2dmode(game)
+
+	render_building_menu()
 }
