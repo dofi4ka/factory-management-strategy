@@ -3,8 +3,8 @@ package main
 import "core:math"
 import rl "vendor:raylib"
 
-MIN_ZOOM :: 0.125
-MAX_ZOOM :: 16.0
+CAMERA_MIN_ZOOM :: 0.125
+CAMERA_MAX_ZOOM :: 16.0
 
 Camera :: struct {
 	using rl_camera: rl.Camera2D,
@@ -17,8 +17,8 @@ update_zoom :: proc(camera: ^Camera) {
 	if wheel != 0 {
 		camera.desired_zoom = clamp(
 			camera.desired_zoom * math.pow(f32(1.15), wheel),
-			MIN_ZOOM,
-			MAX_ZOOM,
+			CAMERA_MIN_ZOOM,
+			CAMERA_MAX_ZOOM,
 		)
 	}
 

@@ -5,8 +5,8 @@ import rl "vendor:raylib"
 
 PLAYER_SPEED :: UNIT_SIZE * 20
 PLAYER_SIZE :: UNIT_SIZE * 1.5
-TURN_RATE :: 5
-ACCELERATION :: 4
+PLAYER_TURN_RATE :: 5
+PLAYER_ACCELERATION :: 4
 
 Player :: struct {
 	pos:              rl.Vector2,
@@ -30,7 +30,7 @@ init_player :: proc(game: ^Game) {
 }
 
 _update_player_rotation :: proc(player: ^Player) {
-	t := 1.0 - math.exp(-(TURN_RATE * player.speed / PLAYER_SPEED) * rl.GetFrameTime())
+	t := 1.0 - math.exp(-(PLAYER_TURN_RATE * player.speed / PLAYER_SPEED) * rl.GetFrameTime())
 
 	if t < 1e-10 && player.speed == PLAYER_SPEED {
 		player.rotation = player.desired_rotation
@@ -40,7 +40,7 @@ _update_player_rotation :: proc(player: ^Player) {
 }
 
 _update_player_pos :: proc(player: ^Player) {
-	t := 1.0 - math.exp(-ACCELERATION * rl.GetFrameTime())
+	t := 1.0 - math.exp(-PLAYER_ACCELERATION * rl.GetFrameTime())
 
 
 	if t < 1e-5 && player.speed == PLAYER_SPEED {
